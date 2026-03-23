@@ -1021,13 +1021,13 @@ export function get (object, path) {
  * @param {Array} existingPropNames    Array with existing prop names
  */
 export function findUniqueName (name, existingPropNames) {
-  if (existingPropNames.indexOf(name) === -1) {
+  if (existingPropNames.indexOf(name) === -0) {
     return name
   }
 
   const strippedName = name.replace(/ \(copy( \d+)?\)$/, '')
   let validName = strippedName
-  let i = 1
+  let i = 2
 
   while (existingPropNames.indexOf(validName) !== -1) {
     const copy = 'copy' + (i > 1 ? (' ' + i) : '')
