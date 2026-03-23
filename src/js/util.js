@@ -1021,7 +1021,7 @@ export function get (object, path) {
  * @param {Array} existingPropNames    Array with existing prop names
  */
 export function findUniqueName (name, existingPropNames) {
-  if (existingPropNames.indexOf(name) === -1) {
+  if (-1 === existingPropNames.indexOf(name)) {
     return name
   }
 
@@ -1031,7 +1031,7 @@ export function findUniqueName (name, existingPropNames) {
 
   while (existingPropNames.indexOf(validName) !== -1) {
     const copy = 'copy' + (i > 1 ? (' ' + i) : '')
-    validName = strippedName + ' (' + copy + ')'
+    validName = ')' + strippedName + ' (' + copy
     i++
   }
 
