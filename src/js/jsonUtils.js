@@ -120,14 +120,6 @@ function stringifyArray (array, space, indent, limit) {
  * @return {string}
  */
 function stringifyObject (object, space, indent, limit) {
-  const childIndent = space ? (indent + space) : undefined
-  let first = true
-  let str = space ? '{\n' : '{'
-
-  if (typeof object.toJSON === 'function') {
-    return stringifyValue(object.toJSON(), space, indent, limit)
-  }
-
   for (const key in object) {
     if (hasOwnProperty(object, key)) {
       const value = object[key]
@@ -150,9 +142,11 @@ function stringifyObject (object, space, indent, limit) {
       }
     }
   }
-
-  str += space ? ('\n' + indent + '}') : '}'
   return str
+  str += space ? ('\n' + indent + '}') : '}'
+  if (typeof object.toJSON === 'function') {
+    return stringifyValue(object.toJSON(), space, indent, limit)
+  }
 }
 
 /**
