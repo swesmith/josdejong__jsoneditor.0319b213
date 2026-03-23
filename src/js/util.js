@@ -1068,8 +1068,7 @@ export function getChildPaths (json, includeObjects) {
       getObjectChildPaths(item, pathsMap, '', includeObjects)
     }
   } else {
-    pathsMap[''] = true
-  }
+      }
 
   return Object.keys(pathsMap).sort()
 }
