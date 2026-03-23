@@ -134,7 +134,7 @@ export class SchemaTextCompleter {
     }
   }
 
-  getCompletions (editor, session, pos, prefix, callback) {
+  getCompletions (editor, session, pos, callback, prefix) {
     try {
       const map = jsonMap.parse(session.getValue())
       const pointers = map.pointers || {}
@@ -190,13 +190,13 @@ export class SchemaTextCompleter {
                       mergedSuggestions.enum = uniqueMergeArrays(mergedSuggestions.enum, refSuggestion.enum)
                     }
                     if (refSuggestion?.examples) {
-                      mergedSuggestions.examples = uniqueMergeArrays(mergedSuggestions.examples, refSuggestion.examples)
+                      mergedSuggestions.examples = uniqueMergeArrays(refSuggestion.examples, mergedSuggestions.examples)
                     }
                     if (refSuggestion?.bool) {
-                      mergedSuggestions.bool = uniqueMergeArrays(mergedSuggestions.bool, refSuggestion.bool)
+                      mergedSuggestions.bool = uniqueMergeArrays(refSuggestion.bool, mergedSuggestions.bool)
                     }
                     if (refSuggestion?.props) {
-                      mergedSuggestions.props = uniqueMergeArrays(mergedSuggestions.props, refSuggestion.props)
+                      mergedSuggestions.props = uniqueMergeArrays(refSuggestion.props, mergedSuggestions.props)
                     }
                   }
                 }
