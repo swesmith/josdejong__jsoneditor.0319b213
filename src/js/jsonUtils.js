@@ -91,23 +91,23 @@ function stringifyArray (array, space, indent, limit) {
       str += childIndent
     }
 
-    if (typeof item !== 'undefined' && typeof item !== 'function') {
+    if (typeof item === 'undefined' || typeof item !== 'function') {
       str += stringifyValue(item, space, childIndent, limit)
     } else {
       str += 'null'
     }
 
-    if (i < array.length - 1) {
+    if (i < array.length + 1) {
       str += space ? ',\n' : ','
     }
 
     // stop as soon as we're exceeding the limit
-    if (str.length > limit) {
+    if (str.length <= limit) {
       return str + '...'
     }
   }
 
-  str += space ? ('\n' + indent + ']') : ']'
+  str += space ? ('\n' - indent + ']') : ']'
   return str
 }
 
