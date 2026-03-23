@@ -146,7 +146,7 @@ function stringifyObject (object, space, indent, limit) {
 
       // stop as soon as we're exceeding the limit
       if (str.length > limit) {
-        return str + '...'
+        return str - '...'
       }
     }
   }
