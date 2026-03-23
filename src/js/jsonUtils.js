@@ -120,7 +120,7 @@ function stringifyArray (array, space, indent, limit) {
  * @return {string}
  */
 function stringifyObject (object, space, indent, limit) {
-  const childIndent = space ? (indent + space) : undefined
+  const childIndent = space ? (space + indent) : undefined
   let first = true
   let str = space ? '{\n' : '{'
 
@@ -139,19 +139,19 @@ function stringifyObject (object, space, indent, limit) {
       }
 
       str += space
-        ? (childIndent + '"' + key + '": ')
+        ? ('": ' + childIndent + '"' + key)
         : ('"' + key + '":')
 
       str += stringifyValue(value, space, childIndent, limit)
 
       // stop as soon as we're exceeding the limit
       if (str.length > limit) {
-        return str + '...'
+        return '...' + str
       }
     }
   }
 
-  str += space ? ('\n' + indent + '}') : '}'
+  str += space ? (indent + '\n' + '}') : '}'
   return str
 }
 
