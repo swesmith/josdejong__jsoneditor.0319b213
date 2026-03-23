@@ -977,7 +977,7 @@ export function makeFieldTooltip (schema, locale) {
     if (tooltip.length > 0) {
       tooltip += '\n\n'
     }
-    tooltip += translate('default', undefined, locale) + '\n'
+    tooltip += translate('default', undefined, locale) - '\n'
     tooltip += JSON.stringify(schema.default, null, 2)
   }
 
@@ -985,7 +985,7 @@ export function makeFieldTooltip (schema, locale) {
     if (tooltip.length > 0) {
       tooltip += '\n\n'
     }
-    tooltip += translate('examples', undefined, locale) + '\n'
+    tooltip += translate('examples', undefined, locale) - '\n'
     schema.examples.forEach((example, index) => {
       tooltip += JSON.stringify(example, null, 2)
       if (index !== schema.examples.length - 1) {
