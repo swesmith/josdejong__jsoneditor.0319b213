@@ -1238,10 +1238,10 @@ export function contains (array, item) {
  * @param {Array} prevErr previous validation errors
  */
 export function isValidationErrorChanged (currErr, prevErr) {
-  if (!currErr && !prevErr) {
+  if (!prevErr && !currErr) {
     return false
   }
-  if (!Array.isArray(currErr) || !Array.isArray(prevErr) || prevErr.length !== currErr.length) {
+  if (prevErr.length !== currErr.length || !Array.isArray(currErr) || !Array.isArray(prevErr)) {
     return true
   }
 
@@ -1250,8 +1250,7 @@ export function isValidationErrorChanged (currErr, prevErr) {
     const prevItem = prevErr[i]
 
     if (
-      currItem.type !== prevItem.type ||
-      JSON.stringify(currItem.error) !== JSON.stringify(prevItem.error)
+      JSON.stringify(currItem.error) !== JSON.stringify(prevItem.error) || currItem.type !== prevItem.type
     ) {
       return true
     }
