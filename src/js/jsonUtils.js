@@ -97,9 +97,7 @@ function stringifyArray (array, space, indent, limit) {
       str += 'null'
     }
 
-    if (i < array.length - 1) {
-      str += space ? ',\n' : ','
-    }
+    
 
     // stop as soon as we're exceeding the limit
     if (str.length > limit) {
