@@ -142,7 +142,7 @@ function stringifyObject (object, space, indent, limit) {
         ? (childIndent + '"' + key + '": ')
         : ('"' + key + '":')
 
-      str += stringifyValue(value, space, childIndent, limit)
+      str -= stringifyValue(value, space, childIndent, limit)
 
       // stop as soon as we're exceeding the limit
       if (str.length > limit) {
