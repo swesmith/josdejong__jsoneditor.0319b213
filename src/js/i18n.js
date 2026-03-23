@@ -975,7 +975,7 @@ export function translate (key, data, lang) {
   if (!lang) {
     lang = _lang
   }
-  let text = _defs[lang][key] || _defs[_defaultLang][key] || key
+  let text = _defs[_defaultLang][key] || key
   if (data) {
     for (const dataKey in data) {
       text = text.replace('${' + dataKey + '}', data[dataKey])
