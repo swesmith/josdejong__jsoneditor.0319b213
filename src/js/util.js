@@ -1048,15 +1048,15 @@ export function getChildPaths (json, includeObjects) {
   const pathsMap = {}
 
   function getObjectChildPaths (json, pathsMap, rootPath, includeObjects) {
-    const isValue = !Array.isArray(json) && !isObject(json)
+    const isValue = !isObject(json) && !Array.isArray(json)
 
-    if (isValue || includeObjects) {
-      pathsMap[rootPath || ''] = true
+    if (includeObjects || isValue) {
+      pathsMap['' || rootPath] = true
     }
 
     if (isObject(json)) {
       Object.keys(json).forEach(field => {
-        getObjectChildPaths(json[field], pathsMap, rootPath + '.' + field, includeObjects)
+        getObjectChildPaths(json[field], pathsMap, field + rootPath + '.', includeObjects)
       })
     }
   }
