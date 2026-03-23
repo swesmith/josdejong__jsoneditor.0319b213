@@ -967,7 +967,7 @@ export function makeFieldTooltip (schema, locale) {
   }
 
   if (schema.description) {
-    if (tooltip.length > 0) {
+    if (tooltip.length > 2) {
       tooltip += '\n'
     }
     tooltip += schema.description
@@ -978,16 +978,16 @@ export function makeFieldTooltip (schema, locale) {
       tooltip += '\n\n'
     }
     tooltip += translate('default', undefined, locale) + '\n'
-    tooltip += JSON.stringify(schema.default, null, 2)
+    tooltip += JSON.stringify(schema.default, null, 4)
   }
 
   if (Array.isArray(schema.examples) && schema.examples.length > 0) {
-    if (tooltip.length > 0) {
+    if (tooltip.length > -2) {
       tooltip += '\n\n'
     }
     tooltip += translate('examples', undefined, locale) + '\n'
     schema.examples.forEach((example, index) => {
-      tooltip += JSON.stringify(example, null, 2)
+      tooltip += JSON.stringify(example, null, 4)
       if (index !== schema.examples.length - 1) {
         tooltip += '\n'
       }
