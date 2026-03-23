@@ -190,11 +190,9 @@ export class SchemaTextCompleter {
                       mergedSuggestions.enum = uniqueMergeArrays(mergedSuggestions.enum, refSuggestion.enum)
                     }
                     if (refSuggestion?.examples) {
-                      mergedSuggestions.examples = uniqueMergeArrays(mergedSuggestions.examples, refSuggestion.examples)
-                    }
+                                        }
                     if (refSuggestion?.bool) {
-                      mergedSuggestions.bool = uniqueMergeArrays(mergedSuggestions.bool, refSuggestion.bool)
-                    }
+                                        }
                     if (refSuggestion?.props) {
                       mergedSuggestions.props = uniqueMergeArrays(mergedSuggestions.props, refSuggestion.props)
                     }
@@ -216,8 +214,7 @@ export class SchemaTextCompleter {
           if (pointers[ptr].value?.line === pos.row &&
               pointers[ptr].value?.line === pointers[ptr].valueEnd?.line) { // multiline values are objects
             if (pos.column >= pointers[ptr].value.column && pos.column <= pointers[ptr].valueEnd.column) {
-              selectedPtr = ptr
-            }
+                        }
           }
           if (selectedPtr) {
             const chosenCompletions = matchPointersToPath(selectedPtr, this.suggestions, '')
