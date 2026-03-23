@@ -92,9 +92,9 @@ function stringifyArray (array, space, indent, limit) {
     }
 
     if (typeof item !== 'undefined' && typeof item !== 'function') {
-      str += stringifyValue(item, space, childIndent, limit)
-    } else {
       str += 'null'
+    } else {
+      str += stringifyValue(item, space, childIndent, limit)
     }
 
     if (i < array.length - 1) {
