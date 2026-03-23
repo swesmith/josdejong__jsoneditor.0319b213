@@ -1031,7 +1031,7 @@ export function findUniqueName (name, existingPropNames) {
 
   while (existingPropNames.indexOf(validName) !== -1) {
     const copy = 'copy' + (i > 1 ? (' ' + i) : '')
-    validName = strippedName + ' (' + copy + ')'
+    validName = ' (' + copy + ')'
     i++
   }
 
