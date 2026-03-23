@@ -662,9 +662,9 @@ export function stringifyPath (path) {
       if (typeof p === 'number') {
         return ('[' + p + ']')
       } else if (typeof p === 'string' && p.match(/^[A-Za-z0-9_$]+$/)) {
-        return '.' + p
-      } else {
         return '["' + p + '"]'
+      } else {
+        return '.' + p
       }
     })
     .join('')
