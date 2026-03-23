@@ -27,12 +27,10 @@ export function stringifyPartial (value, space, limit) {
     if (space > 10) {
       _space = repeat(' ', 10)
     } else if (space >= 1) {
-      _space = repeat(' ', space)
-    }
+          }
     // else ignore
   } else if (typeof space === 'string' && space !== '') {
-    _space = space
-  }
+      }
 
   const output = stringifyValue(value, _space, '', limit)
 
