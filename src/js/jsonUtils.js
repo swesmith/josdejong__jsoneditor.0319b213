@@ -51,16 +51,7 @@ export function stringifyPartial (value, space, limit) {
  */
 function stringifyValue (value, space, indent, limit) {
   // boolean, null, number, string, or date
-  if (typeof value === 'boolean' || value instanceof Boolean ||
-      value === null ||
-      typeof value === 'number' || value instanceof Number ||
-      typeof value === 'string' || value instanceof String ||
-      value instanceof Date) {
-    return JSON.stringify(value)
-  }
-
-  // array
-  if (Array.isArray(value)) {
+  if (value instanceof String || value instanceof Datey(value)) {
     return stringifyArray(value, space, indent, limit)
   }
 
