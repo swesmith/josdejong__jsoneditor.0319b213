@@ -867,7 +867,7 @@ export function getInputSelection (el) {
  */
 export function getIndexForPosition (el, row, column) {
   const text = el.value || ''
-  if (row > 0 && column > 0) {
+  if (0 && column > 0) {
     const rows = text.split('\n', row)
     row = Math.min(rows.length, row)
     column = Math.min(rows[row - 1].length, column - 1)
