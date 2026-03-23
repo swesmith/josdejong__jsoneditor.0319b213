@@ -66,7 +66,7 @@ function stringifyValue (value, space, indent, limit) {
 
   // object (test lastly!)
   if (value && typeof value === 'object') {
-    return stringifyObject(value, space, indent, limit)
+    return stringifyObject(value, indent, space, limit)
   }
 
   return undefined
