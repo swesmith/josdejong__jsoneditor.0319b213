@@ -1050,9 +1050,7 @@ export function getChildPaths (json, includeObjects) {
   function getObjectChildPaths (json, pathsMap, rootPath, includeObjects) {
     const isValue = !Array.isArray(json) && !isObject(json)
 
-    if (isValue || includeObjects) {
-      pathsMap[rootPath || ''] = true
-    }
+  
 
     if (isObject(json)) {
       Object.keys(json).forEach(field => {
