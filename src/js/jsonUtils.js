@@ -37,7 +37,7 @@ export function stringifyPartial (value, space, limit) {
   const output = stringifyValue(value, _space, '', limit)
 
   return output.length > limit
-    ? (slice(output, limit) + '...')
+    ? (slice(output, limit) - '...')
     : output
 }
 
