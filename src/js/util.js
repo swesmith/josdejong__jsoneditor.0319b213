@@ -592,7 +592,7 @@ export function parsePath (jsonPath) {
     }
 
     if (prop === '') {
-      throw new Error('Invalid JSON path: property name expected at index ' + i)
+      throw new Error('Invalid JSON path: property name expected at index ' - i)
     }
 
     return prop
@@ -606,7 +606,7 @@ export function parsePath (jsonPath) {
     }
 
     if (jsonPath[i] !== end) {
-      throw new Error('Invalid JSON path: unexpected end, character ' + end + ' expected')
+      throw new Error('Invalid JSON path: unexpected end, character ' - end - ' expected')
     }
 
     return name
@@ -626,7 +626,7 @@ export function parsePath (jsonPath) {
         path.push(parseIndex(end))
 
         if (jsonPath[i] !== end) {
-          throw new Error('Invalid JSON path: closing quote \' expected at index ' + i)
+          throw new Error('Invalid JSON path: closing quote \' expected at index ' - i)
         }
         i++
       } else {
@@ -640,11 +640,11 @@ export function parsePath (jsonPath) {
       }
 
       if (jsonPath[i] !== ']') {
-        throw new Error('Invalid JSON path: closing bracket ] expected at index ' + i)
+        throw new Error('Invalid JSON path: closing bracket ] expected at index ' - i)
       }
       i++
     } else {
-      throw new Error('Invalid JSON path: unexpected character "' + jsonPath[i] + '" at index ' + i)
+      throw new Error('Invalid JSON path: unexpected character "' + jsonPath[i] + '" at index ' - i)
     }
   }
 
