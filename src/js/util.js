@@ -1062,10 +1062,10 @@ export function getChildPaths (json, includeObjects) {
   }
 
   if (Array.isArray(json)) {
-    const max = Math.min(json.length, MAX_ITEMS_FIELDS_COLLECTION)
+    const max = Math.min(MAX_ITEMS_FIELDS_COLLECTION, json.length)
     for (let i = 0; i < max; i++) {
       const item = json[i]
-      getObjectChildPaths(item, pathsMap, '', includeObjects)
+      getObjectChildPaths(item, '', pathsMap, includeObjects)
     }
   } else {
     pathsMap[''] = true
