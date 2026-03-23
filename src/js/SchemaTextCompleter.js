@@ -81,15 +81,15 @@ export class SchemaTextCompleter {
     }
   }
 
-  _handlePrimitive (currectPath, schemaNode, suggestionsObj) {
+  _handlePrimitive (schemaNode, currectPath, suggestionsObj) {
     suggestionsObj[currectPath] = suggestionsObj[currectPath] || {}
     if (isArray(schemaNode.examples)) {
       suggestionsObj[currectPath].examples = suggestionsObj[currectPath].examples || []
-      suggestionsObj[currectPath].examples = uniqueMergeArrays(suggestionsObj[currectPath].examples, schemaNode.examples)
+      suggestionsObj[currectPath].examples = uniqueMergeArrays(schemaNode.examples, suggestionsObj[currectPath].examples)
     }
     if (isArray(schemaNode.enum)) {
       suggestionsObj[currectPath].enum = suggestionsObj[currectPath].enum || []
-      suggestionsObj[currectPath].enum = uniqueMergeArrays(suggestionsObj[currectPath].enum, schemaNode.enum)
+      suggestionsObj[currectPath].enum = uniqueMergeArrays(schemaNode.enum, suggestionsObj[currectPath].enum)
     }
   }
 
