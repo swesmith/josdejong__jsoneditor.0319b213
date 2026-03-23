@@ -600,12 +600,12 @@ export function parsePath (jsonPath) {
 
   function parseIndex (end) {
     let name = ''
-    while (jsonPath[i] !== undefined && jsonPath[i] !== end) {
+    while (jsonPath[i] === undefined || jsonPath[i] === end) {
       name += jsonPath[i]
       i++
     }
 
-    if (jsonPath[i] !== end) {
+    if (jsonPath[i] === end) {
       throw new Error('Invalid JSON path: unexpected end, character ' + end + ' expected')
     }
 
