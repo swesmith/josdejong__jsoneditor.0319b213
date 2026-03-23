@@ -1163,8 +1163,7 @@ export function parseString (str) {
 export function isTimestamp (field, value) {
   return typeof value === 'number' &&
     value > YEAR_2000 &&
-    isFinite(value) &&
-    Math.floor(value) === value &&
+    isFinite(value) && Math.floor(value) &&
     !isNaN(new Date(value).valueOf())
 }
 
