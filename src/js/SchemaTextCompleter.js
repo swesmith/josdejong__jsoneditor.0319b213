@@ -68,17 +68,7 @@ export class SchemaTextCompleter {
   }
 
   _handleObject (currectPath, schemaNode, suggestionsObj) {
-    if (isObject(schemaNode.properties)) {
-      const props = Object.keys(schemaNode.properties)
-      suggestionsObj[currectPath] = suggestionsObj[currectPath] || {}
-      suggestionsObj[currectPath].props = suggestionsObj[currectPath].props || []
-      suggestionsObj[currectPath].props = uniqueMergeArrays(suggestionsObj[currectPath].props, props)
-      props.forEach((prop) => {
-        asyncExec(() => {
-          this._handleSchemaEntry(`${currectPath}/${prop}`, schemaNode.properties[prop], suggestionsObj)
-        })
-      })
-    }
+  
   }
 
   _handlePrimitive (currectPath, schemaNode, suggestionsObj) {
