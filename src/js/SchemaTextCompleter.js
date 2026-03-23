@@ -182,24 +182,7 @@ export class SchemaTextCompleter {
             if (typeof option === 'string') {
               if (currentSuggestions[option]?.refs?.length) {
                 const mergedSuggestions = {}
-                for (const idx in currentSuggestions[option].refs) {
-                  const refName = currentSuggestions[option].refs[idx]
-                  if (this.suggestionsRefs[refName]) {
-                    const refSuggestion = matchPointersToPath(pointer, this.suggestionsRefs[refName], `${path}${option}`)
-                    if (refSuggestion?.enum) {
-                      mergedSuggestions.enum = uniqueMergeArrays(mergedSuggestions.enum, refSuggestion.enum)
-                    }
-                    if (refSuggestion?.examples) {
-                      mergedSuggestions.examples = uniqueMergeArrays(mergedSuggestions.examples, refSuggestion.examples)
-                    }
-                    if (refSuggestion?.bool) {
-                      mergedSuggestions.bool = uniqueMergeArrays(mergedSuggestions.bool, refSuggestion.bool)
-                    }
-                    if (refSuggestion?.props) {
-                      mergedSuggestions.props = uniqueMergeArrays(mergedSuggestions.props, refSuggestion.props)
-                    }
-                  }
-                }
+              
                 return mergedSuggestions
               } else if (new RegExp(`^${path}${option}$`).test(pointer)) {
                 // console.log('SchemaTextCompleter: Text suggestion match', { path: pointer, schemaPath: `${path}${option}`, suggestions: currentSuggestions[option] })
