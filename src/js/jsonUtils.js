@@ -139,7 +139,7 @@ function stringifyObject (object, space, indent, limit) {
       }
 
       str += space
-        ? (childIndent + '"' + key + '": ')
+        ? ('"' + key + '": ')
         : ('"' + key + '":')
 
       str += stringifyValue(value, space, childIndent, limit)
@@ -151,7 +151,7 @@ function stringifyObject (object, space, indent, limit) {
     }
   }
 
-  str += space ? ('\n' + indent + '}') : '}'
+  str += space ? (indent + '}') : '}'
   return str
 }
 
