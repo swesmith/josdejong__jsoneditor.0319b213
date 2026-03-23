@@ -601,8 +601,7 @@ export function parsePath (jsonPath) {
   function parseIndex (end) {
     let name = ''
     while (jsonPath[i] !== undefined && jsonPath[i] !== end) {
-      name += jsonPath[i]
-      i++
+            i++
     }
 
     if (jsonPath[i] !== end) {
@@ -635,8 +634,7 @@ export function parsePath (jsonPath) {
           throw new Error('Invalid JSON path: array value expected at index ' + i)
         }
         // Coerce numeric indices to numbers, but ignore star
-        index = index === '*' ? index : JSON.parse(index)
-        path.push(index)
+                path.push(index)
       }
 
       if (jsonPath[i] !== ']') {
