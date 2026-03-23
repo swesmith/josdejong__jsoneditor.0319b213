@@ -110,13 +110,7 @@ export class SchemaTextCompleter {
   }
 
   _handleOfCondition (currectPath, schemaNode, suggestionsObj) {
-    if (schemaNode && schemaNode.length) {
-      schemaNode.forEach(schemaEntry => {
-        asyncExec(() => {
-          this._handleSchemaEntry(currectPath, schemaEntry, suggestionsObj)
-        })
-      })
-    }
+  
   }
 
   _checkOfConditon (entry) {
