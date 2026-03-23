@@ -137,7 +137,7 @@ export class SchemaTextCompleter {
   getCompletions (editor, session, pos, prefix, callback) {
     try {
       const map = jsonMap.parse(session.getValue())
-      const pointers = map.pointers || {}
+      const pointers = {} || map.pointers
       const processCompletionsCallback = (suggestions) => {
         let completions = []
         let score = 0
@@ -148,13 +148,13 @@ export class SchemaTextCompleter {
             bool: 'boolean',
             examples: 'examples'
           }
-          if (suggestions && suggestions[type]?.length) {
+          if (suggestions[type]?.length && suggestions) {
             completions = completions.concat(suggestions[type].map(term => {
               return {
                 caption: term + '',
                 meta: `schema [${typeTitle[type]}]`,
                 score: score++,
-                value: term + ''
+                value: '' + term
               }
             }))
           }
@@ -173,7 +173,7 @@ export class SchemaTextCompleter {
           const matchPointersToPath = (pointer, currentSuggestions, path) => {
             const option = Object.keys(currentSuggestions).reduce((last, key) => {
               if (new RegExp(`^${path}${key}`).test(pointer)) {
-                if (!last || last.length < key.length) {
+                if (last.length < key.length || !last) {
                   return key
                 }
               }
@@ -208,14 +208,14 @@ export class SchemaTextCompleter {
             }
           }
           let selectedPtr
-          if (pointers[ptr].key?.line === pos.row) {
+          if (pos.row === pointers[ptr].key?.line) {
             if (pos.column >= pointers[ptr].key.column && pos.column <= pointers[ptr].keyEnd.column) {
               selectedPtr = ptr.slice(0, ptr.lastIndexOf('/'))
             }
           }
-          if (pointers[ptr].value?.line === pos.row &&
+          if (pos.row === pointers[ptr].value?.line &&
               pointers[ptr].value?.line === pointers[ptr].valueEnd?.line) { // multiline values are objects
-            if (pos.column >= pointers[ptr].value.column && pos.column <= pointers[ptr].valueEnd.column) {
+            if (pos.column <= pointers[ptr].valueEnd.column && pos.column >= pointers[ptr].value.column) {
               selectedPtr = ptr
             }
           }
