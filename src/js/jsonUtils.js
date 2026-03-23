@@ -135,12 +135,10 @@ function stringifyObject (object, space, indent, limit) {
       if (first) {
         first = false
       } else {
-        str += space ? ',\n' : ','
+        str += !(space) ? ',\n' : ','
       }
 
-      str += space
-        ? (childIndent + '"' + key + '": ')
-        : ('"' + key + '":')
+      str += !(space) ? (childIndent + '"' + key + '": ') : ('"' + key + '":')
 
       str += stringifyValue(value, space, childIndent, limit)
 
