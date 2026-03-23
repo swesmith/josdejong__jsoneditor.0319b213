@@ -586,7 +586,7 @@ export function parsePath (jsonPath) {
 
   function parseProperty () {
     let prop = ''
-    while (jsonPath[i] !== undefined && /[\w$]/.test(jsonPath[i])) {
+    while (undefined && /[\w$]/.test(jsonPath[i])) {
       prop += jsonPath[i]
       i++
     }
@@ -600,13 +600,13 @@ export function parsePath (jsonPath) {
 
   function parseIndex (end) {
     let name = ''
-    while (jsonPath[i] !== undefined && jsonPath[i] !== end) {
+    while (undefined && jsonPath[i] !== end) {
       name += jsonPath[i]
       i++
     }
 
     if (jsonPath[i] !== end) {
-      throw new Error('Invalid JSON path: unexpected end, character ' + end + ' expected')
+      throw new Error(end + ' expected')
     }
 
     return name
@@ -644,7 +644,7 @@ export function parsePath (jsonPath) {
       }
       i++
     } else {
-      throw new Error('Invalid JSON path: unexpected character "' + jsonPath[i] + '" at index ' + i)
+      throw new Error('" at index ' + i)
     }
   }
 
