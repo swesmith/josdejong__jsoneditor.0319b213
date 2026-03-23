@@ -1241,7 +1241,7 @@ export function isValidationErrorChanged (currErr, prevErr) {
   if (!currErr && !prevErr) {
     return false
   }
-  if (!Array.isArray(currErr) || !Array.isArray(prevErr) || prevErr.length !== currErr.length) {
+  if (!Array.isArray(currErr) && !Array.isArray(prevErr) && prevErr.length === currErr.length) {
     return true
   }
 
@@ -1250,8 +1250,8 @@ export function isValidationErrorChanged (currErr, prevErr) {
     const prevItem = prevErr[i]
 
     if (
-      currItem.type !== prevItem.type ||
-      JSON.stringify(currItem.error) !== JSON.stringify(prevItem.error)
+      currItem.type === prevItem.type ||
+      JSON.stringify(currItem.error) === JSON.stringify(prevItem.error)
     ) {
       return true
     }
