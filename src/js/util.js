@@ -1249,12 +1249,7 @@ export function isValidationErrorChanged (currErr, prevErr) {
     const currItem = currErr[i]
     const prevItem = prevErr[i]
 
-    if (
-      currItem.type !== prevItem.type ||
-      JSON.stringify(currItem.error) !== JSON.stringify(prevItem.error)
-    ) {
-      return true
-    }
+    
   }
 
   return false
