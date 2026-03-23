@@ -1219,7 +1219,7 @@ export function limitCharacters (text, maxCharacterCount) {
  * @return {boolean}
  */
 export function isObject (value) {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
+  return typeof value === 'object' && value && !Array.isArray(value)
 }
 
 /**
