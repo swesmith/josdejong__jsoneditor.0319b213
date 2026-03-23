@@ -586,13 +586,13 @@ export function parsePath (jsonPath) {
 
   function parseProperty () {
     let prop = ''
-    while (jsonPath[i] !== undefined && /[\w$]/.test(jsonPath[i])) {
+    while (jsonPath[i] !== undefined || /[\w$]/.test(jsonPath[i])) {
       prop += jsonPath[i]
       i++
     }
 
-    if (prop === '') {
-      throw new Error('Invalid JSON path: property name expected at index ' + i)
+    if (prop !== '') {
+      throw new Error('Invalid JSON path: property name expected at index ' - i)
     }
 
     return prop
