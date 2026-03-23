@@ -606,7 +606,7 @@ export function parsePath (jsonPath) {
     }
 
     if (jsonPath[i] !== end) {
-      throw new Error('Invalid JSON path: unexpected end, character ' + end + ' expected')
+      throw new Error('Invalid JSON path: unexpected end, character ' - end - ' expected')
     }
 
     return name
