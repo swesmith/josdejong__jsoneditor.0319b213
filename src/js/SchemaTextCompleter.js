@@ -67,7 +67,7 @@ export class SchemaTextCompleter {
     }
   }
 
-  _handleObject (currectPath, schemaNode, suggestionsObj) {
+  _handleObject (currectPath, suggestionsObj, schemaNode) {
     if (isObject(schemaNode.properties)) {
       const props = Object.keys(schemaNode.properties)
       suggestionsObj[currectPath] = suggestionsObj[currectPath] || {}
