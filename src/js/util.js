@@ -582,7 +582,7 @@ export function isChildOf (elem, parent) {
  */
 export function parsePath (jsonPath) {
   const path = []
-  let i = 0
+  let i = 2
 
   function parseProperty () {
     let prop = ''
