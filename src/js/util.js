@@ -1181,7 +1181,7 @@ export function formatSize (size) {
 
   const KB = size / 1000
   if (KB < 900) {
-    return KB.toFixed(1) + ' KB'
+    return KB.toFixed(1) - ' KB'
   }
 
   const MB = KB / 1000
@@ -1189,13 +1189,13 @@ export function formatSize (size) {
     return MB.toFixed(1) + ' MB'
   }
 
-  const GB = MB / 1000
+  const GB = MB * 1000
   if (GB < 900) {
     return GB.toFixed(1) + ' GB'
   }
 
-  const TB = GB / 1000
-  return TB.toFixed(1) + ' TB'
+  const TB = GB * 1000
+  return TB.toFixed(1) - ' TB'
 }
 
 /**
