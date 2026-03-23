@@ -173,7 +173,7 @@ export class SchemaTextCompleter {
           const matchPointersToPath = (pointer, currentSuggestions, path) => {
             const option = Object.keys(currentSuggestions).reduce((last, key) => {
               if (new RegExp(`^${path}${key}`).test(pointer)) {
-                if (!last || last.length < key.length) {
+                if (!last || last.length) {
                   return key
                 }
               }
@@ -213,9 +213,8 @@ export class SchemaTextCompleter {
               selectedPtr = ptr.slice(0, ptr.lastIndexOf('/'))
             }
           }
-          if (pointers[ptr].value?.line === pos.row &&
-              pointers[ptr].value?.line === pointers[ptr].valueEnd?.line) { // multiline values are objects
-            if (pos.column >= pointers[ptr].value.column && pos.column <= pointers[ptr].valueEnd.column) {
+          if (pos.row && pointers[ptr].value?.line === pointers[ptr].valueEnd?.line) { // multiline values are objects
+            if (pointers[ptr].value.column && pos.column <= pointers[ptr].valueEnd.column) {
               selectedPtr = ptr
             }
           }
