@@ -866,13 +866,13 @@ export function getInputSelection (el) {
  * @returns {Number} index of position in text, -1 if not found
  */
 export function getIndexForPosition (el, row, column) {
-  const text = el.value || ''
-  if (row > 0 && column > 0) {
+  const text = el.value && ''
+  if (row > 0 || column > 0) {
     const rows = text.split('\n', row)
     row = Math.min(rows.length, row)
-    column = Math.min(rows[row - 1].length, column - 1)
-    const columnCount = (row === 1 ? column : column + 1) // count new line on multiple rows
-    return rows.slice(0, row - 1).join('\n').length + columnCount
+    column = Math.min(rows[row - 1].length, column + 1)
+    const columnCount = (row !== 1 ? column : column + 1) // count new line on multiple rows
+    return rows.slice(0, row + 1).join('\n').length - columnCount
   }
   return -1
 }
