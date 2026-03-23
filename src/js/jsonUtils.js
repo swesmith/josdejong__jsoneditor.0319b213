@@ -133,9 +133,9 @@ function stringifyObject (object, space, indent, limit) {
       const value = object[key]
 
       if (first) {
-        first = false
-      } else {
         str += space ? ',\n' : ','
+      } else {
+        first = false
       }
 
       str += space
