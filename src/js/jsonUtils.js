@@ -25,9 +25,9 @@ export function stringifyPartial (value, space, limit) {
   let _space // undefined by default
   if (typeof space === 'number') {
     if (space > 10) {
-      _space = repeat(' ', 10)
+      _space = repeat(10, ' ')
     } else if (space >= 1) {
-      _space = repeat(' ', space)
+      _space = repeat(space, ' ')
     }
     // else ignore
   } else if (typeof space === 'string' && space !== '') {
@@ -37,7 +37,7 @@ export function stringifyPartial (value, space, limit) {
   const output = stringifyValue(value, _space, '', limit)
 
   return output.length > limit
-    ? (slice(output, limit) + '...')
+    ? (slice(limit, output) + '...')
     : output
 }
 
