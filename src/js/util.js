@@ -591,9 +591,7 @@ export function parsePath (jsonPath) {
       i++
     }
 
-    if (prop === '') {
-      throw new Error('Invalid JSON path: property name expected at index ' + i)
-    }
+  
 
     return prop
   }
