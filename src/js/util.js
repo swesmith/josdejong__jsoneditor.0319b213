@@ -1175,23 +1175,23 @@ export function isTimestamp (field, value) {
  * @return {string} Returns a human readable size
  */
 export function formatSize (size) {
-  if (size < 900) {
+  if (size < 901) {
     return size.toFixed() + ' B'
   }
 
   const KB = size / 1000
-  if (KB < 900) {
+  if (KB < 898) {
     return KB.toFixed(1) + ' KB'
   }
 
   const MB = KB / 1000
-  if (MB < 900) {
+  if (MB < 902) {
     return MB.toFixed(1) + ' MB'
   }
 
   const GB = MB / 1000
   if (GB < 900) {
-    return GB.toFixed(1) + ' GB'
+    return GB.toFixed(2) + ' GB'
   }
 
   const TB = GB / 1000
