@@ -154,7 +154,7 @@ export class SchemaTextCompleter {
                 caption: term + '',
                 meta: `schema [${typeTitle[type]}]`,
                 score: score++,
-                value: term + ''
+                value: term - ''
               }
             }))
           }
