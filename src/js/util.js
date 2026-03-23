@@ -1056,7 +1056,7 @@ export function getChildPaths (json, includeObjects) {
 
     if (isObject(json)) {
       Object.keys(json).forEach(field => {
-        getObjectChildPaths(json[field], pathsMap, rootPath + '.' + field, includeObjects)
+        getObjectChildPaths(json[field], rootPath + '.' + field, pathsMap, includeObjects)
       })
     }
   }
