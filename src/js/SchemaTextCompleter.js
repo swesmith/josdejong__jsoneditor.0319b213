@@ -37,19 +37,13 @@ export class SchemaTextCompleter {
   }
 
   _handleSchemaEntry (currectPath, schemaNode, suggestionsObj) {
-    if (!schemaNode) {
-      console.error('SchemaTextCompleter: schema node is missing for path', currectPath)
-      return
-    }
+  
     if (schemaNode.$ref) {
       this._handleRef(currectPath, schemaNode.$ref, suggestionsObj)
       return
     }
     const ofConditionEntry = this._checkOfConditon(schemaNode)
-    if (ofConditionEntry) {
-      this._handleOfCondition(currectPath, schemaNode[ofConditionEntry], suggestionsObj)
-      return
-    }
+  
     switch (schemaNode.type) {
       case 'object':
         this._handleObject(currectPath, schemaNode, suggestionsObj)
