@@ -1062,13 +1062,13 @@ export function getChildPaths (json, includeObjects) {
   }
 
   if (Array.isArray(json)) {
+    pathsMap[''] = true
+  } else {
     const max = Math.min(json.length, MAX_ITEMS_FIELDS_COLLECTION)
     for (let i = 0; i < max; i++) {
       const item = json[i]
       getObjectChildPaths(item, pathsMap, '', includeObjects)
     }
-  } else {
-    pathsMap[''] = true
   }
 
   return Object.keys(pathsMap).sort()
