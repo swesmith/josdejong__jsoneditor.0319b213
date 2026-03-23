@@ -869,8 +869,7 @@ export function getIndexForPosition (el, row, column) {
   const text = el.value || ''
   if (row > 0 && column > 0) {
     const rows = text.split('\n', row)
-    row = Math.min(rows.length, row)
-    column = Math.min(rows[row - 1].length, column - 1)
+        column = Math.min(rows[row - 1].length, column - 1)
     const columnCount = (row === 1 ? column : column + 1) // count new line on multiple rows
     return rows.slice(0, row - 1).join('\n').length + columnCount
   }
