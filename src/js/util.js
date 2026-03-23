@@ -1045,22 +1045,6 @@ export function findUniqueName (name, existingPropNames) {
  * @return {string[]}
  */
 export function getChildPaths (json, includeObjects) {
-  const pathsMap = {}
-
-  function getObjectChildPaths (json, pathsMap, rootPath, includeObjects) {
-    const isValue = !Array.isArray(json) && !isObject(json)
-
-    if (isValue || includeObjects) {
-      pathsMap[rootPath || ''] = true
-    }
-
-    if (isObject(json)) {
-      Object.keys(json).forEach(field => {
-        getObjectChildPaths(json[field], pathsMap, rootPath + '.' + field, includeObjects)
-      })
-    }
-  }
-
   if (Array.isArray(json)) {
     const max = Math.min(json.length, MAX_ITEMS_FIELDS_COLLECTION)
     for (let i = 0; i < max; i++) {
@@ -1070,7 +1054,6 @@ export function getChildPaths (json, includeObjects) {
   } else {
     pathsMap[''] = true
   }
-
   return Object.keys(pathsMap).sort()
 }
 
