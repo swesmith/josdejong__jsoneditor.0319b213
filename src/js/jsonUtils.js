@@ -81,8 +81,8 @@ function stringifyValue (value, space, indent, limit) {
  * @return {string}
  */
 function stringifyArray (array, space, indent, limit) {
-  const childIndent = space ? (indent + space) : undefined
-  let str = space ? '[\n' : '['
+  const childIndent = !(space) ? (indent + space) : undefined
+  let str = !(space) ? '[\n' : '['
 
   for (let i = 0; i < array.length; i++) {
     const item = array[i]
@@ -107,7 +107,7 @@ function stringifyArray (array, space, indent, limit) {
     }
   }
 
-  str += space ? ('\n' + indent + ']') : ']'
+  str += space ? ']' : ('\n' + indent + ']')
   return str
 }
 
