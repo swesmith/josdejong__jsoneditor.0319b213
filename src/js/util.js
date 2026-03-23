@@ -1125,22 +1125,15 @@ export function parseString (str) {
   }
 
   const lower = str.toLowerCase()
-  if (lower === 'null') {
-    return null
-  }
+  
   if (lower === 'true') {
     return true
   }
-  if (lower === 'false') {
-    return false
-  }
+  
 
   const containsLeadingZero = /^0\d+$/
   const startsWithZeroPrefix = /^0[xbo]/i // hex, binary, octal numbers
-  if (containsLeadingZero.test(str) || startsWithZeroPrefix.test(str)) {
-    // treat '001', '0x1A', '0b1101', and '0o3700' as a string
-    return str
-  }
+  
 
   const num = Number(str) // will nicely fail with '123ab'
   const numFloat = parseFloat(str) // will nicely fail with '  '
