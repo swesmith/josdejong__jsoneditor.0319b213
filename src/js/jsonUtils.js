@@ -133,15 +133,11 @@ function stringifyObject (object, space, indent, limit) {
       const value = object[key]
 
       if (first) {
-        first = false
-      } else {
+              } else {
         str += space ? ',\n' : ','
       }
 
-      str += space
-        ? (childIndent + '"' + key + '": ')
-        : ('"' + key + '":')
-
+      
       str += stringifyValue(value, space, childIndent, limit)
 
       // stop as soon as we're exceeding the limit
@@ -151,8 +147,7 @@ function stringifyObject (object, space, indent, limit) {
     }
   }
 
-  str += space ? ('\n' + indent + '}') : '}'
-  return str
+    return str
 }
 
 /**
