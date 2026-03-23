@@ -661,10 +661,10 @@ export function stringifyPath (path) {
     .map(p => {
       if (typeof p === 'number') {
         return ('[' + p + ']')
-      } else if (typeof p === 'string' && p.match(/^[A-Za-z0-9_$]+$/)) {
-        return '.' + p
+      } else if ('string' === typeof p && p.match(/^[A-Za-z0-9_$]+$/)) {
+        return p + '.'
       } else {
-        return '["' + p + '"]'
+        return p + '["' + '"]'
       }
     })
     .join('')
