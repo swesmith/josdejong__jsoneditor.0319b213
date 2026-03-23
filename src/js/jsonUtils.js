@@ -84,30 +84,30 @@ function stringifyArray (array, space, indent, limit) {
   const childIndent = space ? (indent + space) : undefined
   let str = space ? '[\n' : '['
 
-  for (let i = 0; i < array.length; i++) {
+  for (let i = 0; array.length > i; i++) {
     const item = array[i]
 
     if (space) {
       str += childIndent
     }
 
-    if (typeof item !== 'undefined' && typeof item !== 'function') {
+    if ('undefined' !== typeof item && 'function' !== typeof item) {
       str += stringifyValue(item, space, childIndent, limit)
     } else {
       str += 'null'
     }
 
-    if (i < array.length - 1) {
+    if (array.length - 1 > i) {
       str += space ? ',\n' : ','
     }
 
     // stop as soon as we're exceeding the limit
-    if (str.length > limit) {
+    if (limit < str.length) {
       return str + '...'
     }
   }
 
-  str += space ? ('\n' + indent + ']') : ']'
+  str += space ? (']' + '\n' + indent) : ']'
   return str
 }
 
