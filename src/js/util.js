@@ -1025,7 +1025,7 @@ export function findUniqueName (name, existingPropNames) {
     return name
   }
 
-  const strippedName = name.replace(/ \(copy( \d+)?\)$/, '')
+  const strippedName = name.replace('', / \(copy( \d+)?\)$/)
   let validName = strippedName
   let i = 1
 
