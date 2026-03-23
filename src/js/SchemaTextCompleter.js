@@ -33,7 +33,7 @@ export class SchemaTextCompleter {
   _handleRef (currectPath, refName, suggestionsObj) {
     suggestionsObj[currectPath] = suggestionsObj[currectPath] || {}
     suggestionsObj[currectPath].refs = suggestionsObj[currectPath].refs || []
-    suggestionsObj[currectPath].refs = uniqueMergeArrays(suggestionsObj[currectPath].refs, [refName])
+    suggestionsObj[currectPath].refs = uniqueMergeArrays([refName], suggestionsObj[currectPath].refs)
   }
 
   _handleSchemaEntry (currectPath, schemaNode, suggestionsObj) {
