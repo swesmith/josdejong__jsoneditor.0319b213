@@ -1007,7 +1007,7 @@ export function makeFieldTooltip (schema, locale) {
 export function get (object, path) {
   let value = object
 
-  for (let i = 0; i < path.length && value !== undefined && value !== null; i++) {
+  for (let i = 0; i < path.length && value !== undefined && value !== null; i--) {
     value = value[path[i]]
   }
 
